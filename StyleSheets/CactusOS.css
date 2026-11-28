@@ -120,3 +120,803 @@ p.rainbow {
     background: white;
     color: black;
 }
+
+/* =====================================================================
+   GlitterMOS
+   Everything below only affects the GlitterMOS page (.glittermos / .gm-*)
+   ===================================================================== */
+
+html:has(body.glittermos) {
+    scroll-behavior: smooth;
+}
+
+body.glittermos {
+    --gm-pink: #ff6ec7;
+    --gm-violet: #a678ff;
+    --gm-cyan: #6ef3ff;
+    --gm-gold: #ffd86e;
+    --gm-text: #f6efff;
+    --gm-muted: #cdbdf0;
+    --gm-rainbow: linear-gradient(90deg,
+        #ff6ec7, #ffb36e, #ffe66e, #8dffb0, #6ef3ff, #a678ff,
+        #ff6ec7, #ffb36e, #ffe66e, #8dffb0, #6ef3ff, #a678ff, #ff6ec7);
+
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: #150b2e;
+    color: var(--gm-text);
+    font-family: 'CactusOS-Para', monospace;
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+.glittermos *,
+.glittermos *::before,
+.glittermos *::after {
+    box-sizing: border-box;
+}
+
+.glittermos a:focus-visible,
+.glittermos summary:focus-visible {
+    outline: 3px solid var(--gm-cyan);
+    outline-offset: 4px;
+}
+
+/* Panels that slide in from the side must not widen the page on phones */
+.glittermos main,
+.gm-hero {
+    overflow-x: clip;
+}
+
+/* ---------- Background and glitter layers ---------- */
+
+.gm-aurora {
+    position: fixed;
+    inset: -20%;
+    z-index: -2;
+    background:
+        radial-gradient(circle at 20% 25%, rgba(255, 110, 199, 0.45), transparent 38%),
+        radial-gradient(circle at 80% 20%, rgba(110, 243, 255, 0.28), transparent 36%),
+        radial-gradient(circle at 70% 80%, rgba(166, 120, 255, 0.50), transparent 42%),
+        radial-gradient(circle at 20% 85%, rgba(255, 216, 110, 0.20), transparent 35%),
+        linear-gradient(160deg, #1b0b38, #2a1458 45%, #120a2b);
+    animation: gm-drift 18s ease-in-out infinite alternate;
+}
+
+.gm-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.gm-canvas-back { z-index: -1; }
+.gm-canvas-front { z-index: 50; }
+
+.gm-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 60;
+    width: 100%;
+    height: 5px;
+    background: var(--gm-rainbow);
+    background-size: 200% 100%;
+    transform-origin: left;
+    transform: scaleX(var(--gm-progress, 0));
+    animation: gm-shine 4s linear infinite;
+}
+
+/* ---------- Navigation ---------- */
+
+.gm-nav {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    width: max-content;
+    max-width: calc(100% - 24px);
+    padding: 10px 24px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    background: rgba(24, 10, 52, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35), 0 0 24px rgba(255, 110, 199, 0.2);
+    transform: translateX(-50%);
+}
+
+.gm-nav a {
+    color: var(--gm-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s, text-shadow 0.2s;
+}
+
+.gm-nav a:hover,
+.gm-nav a.is-active {
+    color: #fff;
+    text-shadow: 0 0 10px var(--gm-pink), 0 0 20px var(--gm-violet);
+}
+
+.gm-nav .gm-brand {
+    font-family: 'CactusOSHeader', sans-serif;
+    font-size: 16px;
+    color: var(--gm-gold);
+}
+
+.gm-links {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    font-size: 17px;
+}
+
+/* ---------- Hero ---------- */
+
+.gm-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 100px 20px;
+    text-align: center;
+}
+
+.gm-hero-inner {
+    position: relative;
+    translate: 0 calc(var(--gm-scroll, 0) * 0.35px);
+}
+
+.gm-title {
+    margin: 0;
+    padding: 10px 0;
+    font-family: 'CactusOSHeader', sans-serif;
+    font-size: clamp(36px, 9vw, 128px);
+    font-weight: normal;
+    line-height: 1.2;
+    background-image:
+        radial-gradient(circle, #fff 0 1px, transparent 2px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.9) 0 1.5px, transparent 2.5px),
+        linear-gradient(110deg, transparent 42%, rgba(255, 255, 255, 0.95) 50%, transparent 58%),
+        var(--gm-rainbow);
+    background-size: 17px 19px, 29px 23px, 250% 100%, 200% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    filter:
+        drop-shadow(0 0 14px rgba(255, 110, 199, 0.7))
+        drop-shadow(0 6px 0 rgba(60, 20, 110, 0.9));
+    animation:
+        gm-title-glitter 6s linear infinite,
+        gm-title-in 1.4s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+}
+
+.gm-tagline {
+    margin: 18px 0 36px;
+    font-size: clamp(24px, 4vw, 42px);
+    color: #fff;
+    text-shadow: 0 0 12px var(--gm-violet), 0 0 28px var(--gm-pink);
+    animation: gm-rise 1s 0.5s ease-out backwards;
+}
+
+.gm-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+}
+
+.gm-hero .gm-actions {
+    animation: gm-rise 1s 0.8s ease-out backwards;
+}
+
+.gm-button {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    min-width: 170px;
+    padding: 14px 34px;
+    border: 2px solid var(--gm-pink);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    text-decoration: none;
+    text-align: center;
+    box-shadow: 0 0 18px rgba(255, 110, 199, 0.35), inset 0 0 14px rgba(166, 120, 255, 0.25);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.gm-button-solid {
+    border-color: transparent;
+    background: var(--gm-rainbow) border-box;
+    background-size: 200% 100%;
+    color: #22083f;
+    animation: gm-shine 5s linear infinite;
+}
+
+.gm-button::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -80%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.5s ease;
+}
+
+.gm-button:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 10px 30px rgba(255, 110, 199, 0.6);
+}
+
+.gm-button:hover::after { left: 130%; }
+
+/* Big four-point stars around the title */
+.gm-star {
+    position: absolute;
+    width: var(--size);
+    height: var(--size);
+    background: var(--color);
+    clip-path: polygon(50% 0, 59% 41%, 100% 50%, 59% 59%, 50% 100%, 41% 59%, 0 50%, 41% 41%);
+    animation: gm-twinkle 2.6s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.gm-star-1 { --size: 54px; --color: var(--gm-gold); top: -50px; left: 2%; }
+.gm-star-2 { --size: 34px; --color: var(--gm-cyan); top: -20px; right: 6%; animation-delay: -0.7s; }
+.gm-star-3 { --size: 28px; --color: var(--gm-pink); bottom: -30px; left: 10%; animation-delay: -1.4s; }
+.gm-star-4 { --size: 44px; --color: #fff; bottom: 10px; right: -1%; animation-delay: -2s; }
+
+.gm-scroll-cue {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    width: 30px;
+    height: 50px;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    border-radius: 20px;
+    transform: translateX(-50%);
+}
+
+.gm-scroll-cue span {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 6px;
+    height: 10px;
+    margin-left: -3px;
+    border-radius: 3px;
+    background: var(--gm-gold);
+    animation: gm-scroll-dot 1.8s ease-in-out infinite;
+}
+
+/* ---------- Scrolling banner ---------- */
+
+/* Stops the tilted banner from making the page scroll sideways */
+.gm-marquee-wrap {
+    overflow: hidden;
+    padding: 24px 0;
+}
+
+.gm-marquee {
+    overflow: hidden;
+    padding: 12px 0;
+    background: var(--gm-rainbow);
+    background-size: 200% 100%;
+    color: #22083f;
+    font-family: 'CactusOSHeader', sans-serif;
+    white-space: nowrap;
+    box-shadow: 0 0 30px rgba(255, 110, 199, 0.55);
+    transform: rotate(-1.5deg) scale(1.03);
+    animation: gm-shine 8s linear infinite;
+}
+
+.gm-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: gm-marquee 24s linear infinite;
+}
+
+/* ---------- Sections and headings ---------- */
+
+.gm-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 110px 24px 20px;
+    scroll-margin-top: 20px;
+}
+
+.gm-section-narrow { max-width: 800px; }
+
+.gm-heading {
+    margin: 0 0 50px;
+    font-family: 'CactusOSHeader', sans-serif;
+    font-size: clamp(26px, 5vw, 56px);
+    font-weight: normal;
+    text-align: center;
+    background: var(--gm-rainbow);
+    background-size: 200% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 12px rgba(166, 120, 255, 0.8));
+    animation: gm-shine 6s linear infinite;
+}
+
+.gm-heading::after {
+    content: "✧ ✦ ✧";
+    display: block;
+    margin-top: 6px;
+    font-size: 24px;
+    color: var(--gm-gold);
+}
+
+/* ---------- Panels ---------- */
+
+.gm-panel {
+    --mx: 50%;
+    --my: 0%;
+    position: relative;
+    padding: 32px 28px;
+    border-radius: 24px;
+    background:
+        radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.16), transparent 55%),
+        linear-gradient(145deg, rgba(70, 36, 130, 0.72), rgba(30, 14, 66, 0.78));
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35), 0 0 30px rgba(166, 120, 255, 0.18);
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+/* Animated holographic border */
+.gm-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    border-radius: inherit;
+    background: var(--gm-rainbow);
+    background-size: 200% 100%;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+    animation: gm-shine 6s linear infinite;
+}
+
+.gm-panel:hover {
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4), 0 0 40px rgba(255, 110, 199, 0.5);
+}
+
+.gm-panel h3 {
+    margin: 0 0 12px;
+    font-size: 30px;
+    color: var(--gm-gold);
+    text-shadow: 0 0 12px rgba(255, 216, 110, 0.55);
+}
+
+.gm-panel p {
+    margin: 0 0 10px;
+    color: var(--gm-muted);
+}
+
+.gm-panel p:last-child { margin-bottom: 0; }
+
+.gm-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    gap: 28px;
+}
+
+.gm-grid-small { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.gm-grid-two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
+
+.gm-icon,
+.gm-app-icon {
+    display: grid;
+    place-items: center;
+    width: 68px;
+    height: 68px;
+    margin-bottom: 18px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, var(--gm-pink), var(--gm-violet) 55%, var(--gm-cyan));
+    font-family: sans-serif;
+    font-size: 34px;
+    color: #fff;
+    box-shadow: 0 0 24px rgba(255, 110, 199, 0.55), inset 0 2px 8px rgba(255, 255, 255, 0.55);
+    animation: gm-float 4s ease-in-out infinite;
+}
+
+.gm-app { text-align: center; }
+
+.gm-app-icon {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    font-size: 42px;
+}
+
+/* ---------- About: spinning gem ---------- */
+
+.gm-split {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    align-items: center;
+    gap: 40px;
+}
+
+.gm-gem-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 320px;
+}
+
+.gm-gem-stage > * { grid-area: 1 / 1; }
+
+.gm-gem {
+    width: 160px;
+    height: 180px;
+    background: conic-gradient(from 0deg,
+        #ff6ec7, #fff, #a678ff, #6ef3ff, #fff, #ffd86e, #ff6ec7);
+    clip-path: polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+    animation: gm-float 5s ease-in-out infinite, gm-hue 8s linear infinite;
+}
+
+.gm-ring {
+    width: 290px;
+    height: 290px;
+    border: 2px dashed rgba(255, 255, 255, 0.45);
+    border-radius: 50%;
+    animation: gm-spin 20s linear infinite;
+}
+
+.gm-ring::after {
+    content: "✦";
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    font-size: 30px;
+    color: var(--gm-gold);
+    text-shadow: 0 0 14px var(--gm-gold);
+}
+
+.gm-ring-2 {
+    position: relative;
+    width: 230px;
+    height: 230px;
+    border-color: rgba(110, 243, 255, 0.5);
+    animation-duration: 12s;
+    animation-direction: reverse;
+}
+
+/* ---------- Desktop window ---------- */
+
+.gm-window {
+    margin: 0 0 40px;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-radius: 20px;
+    background: #1a0c3a;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5), 0 0 60px rgba(110, 243, 255, 0.3);
+}
+
+.gm-window-bar {
+    display: flex;
+    gap: 10px;
+    padding: 14px 18px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.gm-window-bar span {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--gm-pink);
+}
+
+.gm-window-bar span:nth-child(2) { background: var(--gm-gold); }
+.gm-window-bar span:nth-child(3) { background: var(--gm-cyan); }
+
+.gm-screen,
+.gm-window img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.gm-screen {
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background:
+        linear-gradient(110deg, transparent 40%, rgba(255, 255, 255, 0.18) 50%, transparent 60%),
+        linear-gradient(135deg, #3b1a78, #7a2f8f 50%, #1f5a86);
+    background-size: 250% 100%, 100% 100%;
+    font-size: clamp(22px, 4vw, 36px);
+    text-align: center;
+    animation: gm-sweep 5s linear infinite;
+}
+
+.gm-window figcaption {
+    padding: 14px 18px;
+    color: var(--gm-muted);
+    text-align: center;
+}
+
+/* ---------- Requirements ---------- */
+
+.gm-specs { margin: 0; }
+
+.gm-specs div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 20px;
+    padding: 12px 0;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.22);
+}
+
+.gm-specs div:last-child { border-bottom: 0; }
+.gm-specs dt { color: var(--gm-cyan); }
+.gm-specs dd { margin: 0; color: var(--gm-muted); }
+
+/* ---------- Install timeline ---------- */
+
+.gm-timeline {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: gm-step;
+}
+
+/* The line fills up as you scroll */
+.gm-timeline::before,
+.gm-timeline::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 4px;
+    margin-left: -2px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.gm-timeline::after {
+    background: linear-gradient(var(--gm-gold), var(--gm-pink), var(--gm-violet), var(--gm-cyan));
+    box-shadow: 0 0 16px var(--gm-pink);
+    transform-origin: top;
+    transform: scaleY(var(--gm-fill, 1));
+}
+
+.gm-timeline li {
+    position: relative;
+    z-index: 1;
+    width: calc(50% - 50px);
+    margin-bottom: 36px;
+    counter-increment: gm-step;
+}
+
+.gm-timeline li:nth-child(even) { margin-left: auto; }
+
+.gm-timeline li::after {
+    content: counter(gm-step);
+    position: absolute;
+    top: 50%;
+    right: -74px;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-top: -24px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gm-pink), var(--gm-violet));
+    box-shadow: 0 0 20px var(--gm-pink);
+}
+
+.gm-timeline li:nth-child(even)::after {
+    right: auto;
+    left: -74px;
+}
+
+/* ---------- FAQ ---------- */
+
+.gm-faq {
+    margin-bottom: 18px;
+    padding: 0;
+}
+
+.gm-faq summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 28px;
+    border-radius: 24px;
+    list-style: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.gm-faq summary::-webkit-details-marker { display: none; }
+
+.gm-faq summary::after {
+    content: "✦";
+    color: var(--gm-gold);
+    transition: rotate 0.4s;
+}
+
+.gm-faq[open] summary::after { rotate: 180deg; scale: 1.4; }
+
+.gm-faq p,
+.gm-faq p:last-child {
+    margin: 0;
+    padding: 0 28px 24px;
+}
+
+.gm-faq[open] p { animation: gm-rise 0.4s ease-out; }
+
+/* ---------- Call to action and footer ---------- */
+
+.gm-cta {
+    padding: 56px 28px;
+    text-align: center;
+}
+
+.gm-cta h2 {
+    margin: 0 0 12px;
+    font-size: clamp(32px, 6vw, 54px);
+    text-shadow: 0 0 14px var(--gm-pink), 0 0 34px var(--gm-violet);
+}
+
+.gm-cta p:last-of-type { margin-bottom: 28px; }
+
+.gm-footer {
+    margin-top: 90px;
+    padding: 36px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    color: var(--gm-muted);
+    text-align: center;
+}
+
+/* ---------- Scroll reveal (only active when the script adds .gm-animate) ---------- */
+
+.gm-animate [data-reveal] {
+    opacity: 0;
+    transition:
+        opacity 0.8s ease var(--delay, 0ms),
+        translate 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay, 0ms),
+        scale 0.9s cubic-bezier(0.2, 1.3, 0.4, 1) var(--delay, 0ms),
+        rotate 0.9s ease var(--delay, 0ms),
+        transform 0.2s ease,
+        box-shadow 0.3s ease;
+}
+
+.gm-animate [data-reveal="up"] { translate: 0 70px; }
+.gm-animate [data-reveal="left"] { translate: -80px 0; }
+.gm-animate [data-reveal="right"] { translate: 80px 0; }
+.gm-animate [data-reveal="zoom"] { scale: 0.6; }
+.gm-animate [data-reveal="pop"] { scale: 0.7; translate: 0 50px; }
+.gm-animate [data-reveal="flip"] { rotate: x 35deg; translate: 0 90px; scale: 0.9; }
+
+.gm-animate [data-reveal].is-visible {
+    opacity: 1;
+    translate: none;
+    scale: none;
+    rotate: none;
+}
+
+/* ---------- Animations ---------- */
+
+@keyframes gm-shine {
+    to { background-position: 200% 0; }
+}
+
+@keyframes gm-title-glitter {
+    from { background-position: 0 0, 0 0, 150% 0, 0% 0; }
+    to { background-position: 34px 57px, -58px 46px, -100% 0, 200% 0; }
+}
+
+@keyframes gm-title-in {
+    from { opacity: 0; scale: 0.5; }
+}
+
+@keyframes gm-rise {
+    from { opacity: 0; translate: 0 30px; }
+}
+
+@keyframes gm-drift {
+    to { transform: translate(4%, -3%) scale(1.08); }
+}
+
+@keyframes gm-twinkle {
+    0%, 100% { scale: 0.35; rotate: 0deg; opacity: 0.35; }
+    50% { scale: 1; rotate: 90deg; opacity: 1; }
+}
+
+@keyframes gm-scroll-dot {
+    0% { translate: 0 0; opacity: 1; }
+    80%, 100% { translate: 0 18px; opacity: 0; }
+}
+
+@keyframes gm-marquee {
+    to { transform: translateX(-50%); }
+}
+
+@keyframes gm-float {
+    50% { translate: 0 -10px; }
+}
+
+@keyframes gm-spin {
+    to { rotate: 360deg; }
+}
+
+@keyframes gm-hue {
+    to { filter: hue-rotate(360deg); }
+}
+
+@keyframes gm-sweep {
+    from { background-position: 150% 0, 0 0; }
+    to { background-position: -100% 0, 0 0; }
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 760px) {
+    body.glittermos { font-size: 18px; }
+
+    .gm-nav {
+        gap: 14px;
+        width: calc(100% - 24px);
+        padding: 10px 18px;
+    }
+
+    .gm-nav .gm-brand { font-size: 12px; }
+    .gm-section { padding-top: 80px; }
+
+    .gm-timeline::before,
+    .gm-timeline::after { left: 24px; }
+
+    .gm-timeline li,
+    .gm-timeline li:nth-child(even) {
+        width: auto;
+        margin-left: 70px;
+    }
+
+    .gm-timeline li::after,
+    .gm-timeline li:nth-child(even)::after {
+        right: auto;
+        left: -70px;
+    }
+}
+
+/* ---------- Respect "reduce motion" settings ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    html:has(body.glittermos) { scroll-behavior: auto; }
+
+    .glittermos *,
+    .glittermos *::before,
+    .glittermos *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .gm-hero-inner { translate: none; }
+}

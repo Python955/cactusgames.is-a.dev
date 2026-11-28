@@ -1,17 +1,259 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
-        <title>CactusOS</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>GlitterMOS</title>
         <link rel="icon" type="image/x-icon" href="../Resources/cactusOSfavicon.png">
         <link rel="stylesheet" href="../StyleSheets/CactusOS.css">
     </head>
-    <body style="background-color: rgb(66, 72, 128);">
-        <div class="content">
-            <h1 class="rainbow">CactusOS</h1>
-            <p class="rainbow">A OS made by a singular kid.</p>
-            <div class="buttons">
-                <button class="rainbow2" onclick="location.href='CactusOS/Docs.html'" style="font-family: CactusOS-Para;">Docs</button>
+    <body class="glittermos">
+        <!-- Decorations (drawn by JS/GlitterMOS.js) -->
+        <div class="gm-aurora" aria-hidden="true"></div>
+        <canvas id="gm-dust" class="gm-canvas gm-canvas-back" aria-hidden="true"></canvas>
+        <canvas id="gm-sparkles" class="gm-canvas gm-canvas-front" aria-hidden="true"></canvas>
+        <div class="gm-progress" aria-hidden="true"></div>
+
+        <nav class="gm-nav">
+            <a class="gm-brand" href="#top">GlitterMOS</a>
+            <div class="gm-links">
+                <a href="#about">About</a>
+                <a href="#features">Features</a>
+                <a href="#desktop">Desktop</a>
+                <a href="#apps">Apps</a>
+                <a href="#requirements">Requirements</a>
+                <a href="#install">Install</a>
+                <a href="#faq">FAQ</a>
+            </div>
+        </nav>
+
+        <header class="gm-hero" id="top">
+            <div class="gm-hero-inner">
+                <span class="gm-star gm-star-1" aria-hidden="true"></span>
+                <span class="gm-star gm-star-2" aria-hidden="true"></span>
+                <span class="gm-star gm-star-3" aria-hidden="true"></span>
+                <span class="gm-star gm-star-4" aria-hidden="true"></span>
+
+                <h1 class="gm-title">GlitterMOS</h1>
+                <p class="gm-tagline">Perfect for begginers</p>
+                <div class="gm-actions">
+                    <a class="gm-button gm-button-solid" href="#about">Explore</a>
+                    <!-- <a class="gm-button" href="CactusOS/Docs.html">Docs</a> -->
+                </div>
+            </div>
+            <a class="gm-scroll-cue" href="#about" aria-label="Scroll down"><span></span></a>
+        </header>
+
+        <div class="gm-marquee-wrap" aria-hidden="true">
+            <div class="gm-marquee">
+                <div class="gm-marquee-track">
+                    <span>✦ GlitterMOS ✧ GlitterMOS ✦ GlitterMOS ✧ GlitterMOS ✦ GlitterMOS ✧ GlitterMOS&nbsp;</span>
+                    <span>✦ GlitterMOS ✧ GlitterMOS ✦ GlitterMOS ✧ GlitterMOS ✦ GlitterMOS ✧ GlitterMOS&nbsp;</span>
+                </div>
             </div>
         </div>
+
+        <main>
+            <!-- ========== ABOUT ========== -->
+            <section class="gm-section" id="about">
+                <h2 class="gm-heading" data-reveal="zoom">About</h2>
+                <div class="gm-split">
+                    <article class="gm-panel" data-reveal="left">
+                        <h3>What is GlitterMOS?</h3>
+                        <p>The simplest terminal for the simplest people.</p>
+                        <p>We focused on the simple things on the os for people who dont know basic commands.</p>
+                    </article>
+                    <div class="gm-gem-stage" data-reveal="right" aria-hidden="true">
+                        <div class="gm-ring"></div>
+                        <div class="gm-ring gm-ring-2"></div>
+                        <div class="gm-gem"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== FEATURES (copy a card to add more) ========== -->
+            <section class="gm-section" id="features">
+                <h2 class="gm-heading" data-reveal="zoom">Features</h2>
+                <div class="gm-grid">
+                    <article class="gm-panel gm-tilt" data-reveal="up">
+                        <div class="gm-icon" aria-hidden="true">✦</div>
+                        <h3>Full Storage</h3>
+                        <p>Full storage completely accessible using the ER command.</p>
+                    </article>
+                    <article class="gm-panel gm-tilt" data-reveal="up">
+                        <div class="gm-icon" aria-hidden="true">❖</div>
+                        <h3>Simple to install</h3>
+                        <p>One .IMG file, one setting in the app Rufus.</p>
+                    </article>
+                    <article class="gm-panel gm-tilt" data-reveal="up">
+                        <div class="gm-icon" aria-hidden="true">✿</div>
+                        <h3>Games</h3>
+                        <p>Since it is just a terminal, there are simple games like pong.</p>
+                    </article>
+                    <article class="gm-panel gm-tilt" data-reveal="up">
+                        <div class="gm-icon" aria-hidden="true">★</div>
+                        <h3>Coming soon!</h3>
+                        <p>We will non stop work!</p>
+                    </article>
+                    <article class="gm-panel gm-tilt" data-reveal="up">
+                        <div class="gm-icon" aria-hidden="true">♥</div>
+                        <h3>Coming soon!</h3>
+                        <p>Working every day :p</p>
+                    </article>
+                    <article class="gm-panel gm-tilt" data-reveal="up">
+                        <div class="gm-icon" aria-hidden="true">☾</div>
+                        <h3>Coming soon!</h3>
+                        <p>duck...</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ========== DESKTOP ========== -->
+            <section class="gm-section" id="desktop">
+                <h2 class="gm-heading" data-reveal="zoom">The Desktop</h2>
+                <figure class="gm-window" data-reveal="flip">
+                    <div class="gm-window-bar" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <!-- Swap this div for: <img src="../Resources/your-screenshot.png" alt="GlitterMOS desktop"> -->
+                    <img src="../Resources/desktop.png" alt="GlitterMOS desktop">
+                    <figcaption>V0.1 Alpha</figcaption>
+                </figure>
+                <div class="gm-grid">
+                    <article class="gm-panel gm-tilt" data-reveal="left">
+                        <h3>Terminal Look</h3>
+                        <p>Plain system fonts with plain system functions</p>
+                    </article>
+                    <article class="gm-panel gm-tilt" data-reveal="up">
+                        <h3>Simple wording</h3>
+                        <p>Plain english to explain commands</p>
+                    </article>
+                    <article class="gm-panel gm-tilt" data-reveal="right">
+                        <h3>Plenty of starter commands</h3>
+                        <p>We have plenty of starter commands for users to experiment with.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ========== APPS ========== -->
+            <section class="gm-section" id="apps">
+                <h2 class="gm-heading" data-reveal="zoom">Apps</h2>
+                <div class="gm-grid gm-grid-small">
+                    <article class="gm-panel gm-app gm-tilt" data-reveal="pop">
+                        <div class="gm-app-icon" aria-hidden="true">✦</div>
+                        <h3>Afk Miner</h3>
+                        <p>A quik little mining game.</p>
+                    </article>
+                    <article class="gm-panel gm-app gm-tilt" data-reveal="pop">
+                        <div class="gm-app-icon" aria-hidden="true">♫</div>
+                        <h3>Pong</h3>
+                        <p>How do you not know pong?!</p>
+                    </article>
+                    <article class="gm-panel gm-app gm-tilt" data-reveal="pop">
+                        <div class="gm-app-icon" aria-hidden="true">✎</div>
+                        <h3>Coming Soon</h3>
+                        <p>Im bored lowkey</p>
+                    </article>
+                    <article class="gm-panel gm-app gm-tilt" data-reveal="pop">
+                        <div class="gm-app-icon" aria-hidden="true">⚙</div>
+                        <h3>Coming Soon</h3>
+                        <p>What else should i add :p</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ========== REQUIREMENTS ========== -->
+            <section class="gm-section" id="requirements">
+                <h2 class="gm-heading" data-reveal="zoom">Requirements</h2>
+                <div class="gm-grid gm-grid-two">
+                    <article class="gm-panel" data-reveal="left">
+                        <h3>Minimum</h3>
+                        <dl class="gm-specs">
+                            <div><dt>Processor</dt><dd>32-bit x86, 386-class in theory (486 emulation tested)</dd></div>
+                            <div><dt>Memory</dt><dd>640 KB of conventional memory (1 MB tested)</dd></div>
+                            <div><dt>Storage</dt><dd>23.5 KB</dd></div>
+                            <div><dt>Graphics</dt><dd>VGA text mode, 80x25</dd></div>
+                        </dl>
+                    </article>
+                    <article class="gm-panel" data-reveal="right">
+                        <h3>Recommended</h3>
+                        <dl class="gm-specs">
+                            <div><dt>Processor</dt><dd>Any x86 PC, or QEMU on your computer</dd></div>
+                            <div><dt>Memory</dt><dd>1-2MB</dd></div>
+                            <div><dt>Storage</dt><dd>1MB</dd></div>
+                            <div><dt>Graphics</dt><dd>VGA text mode, 80x25</dd></div>
+                        </dl>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ========== INSTALL ========== -->
+            <section class="gm-section" id="install">
+                <h2 class="gm-heading" data-reveal="zoom">Installing</h2>
+                <ol class="gm-timeline">
+                    <li data-reveal="left">
+                        <article class="gm-panel">
+                            <h3>Step 1</h3>
+                            <p>Download the IMG <a href="../Resources/floppy.img" download>HERE</a></p>
+                        </article>
+                    </li>
+                    <li data-reveal="right">
+                        <article class="gm-panel">
+                            <h3>Step 2</h3>
+                            <p>If on USB: Download Rufus <a href="https://rufus.ie/en/#download" download>HERE</a></p>
+                        </article>
+                    </li>
+                    <li data-reveal="left">
+                        <article class="gm-panel">
+                            <h3>Step 3</h3>
+                            <p>Open rufus and select your usb. Then press the select button on the bottom right of the usb name. Then press floppy.img.</p>
+                        </article>
+                    </li>
+                    <li data-reveal="right">
+                        <article class="gm-panel">
+                            <h3>Step 4</h3>
+                            <p>Press start and wait for it to finish. After: Restart your PC and press the Boot Menu button for your motherboard on your keyboard repeadily until a menu comes up and then use the arrow keys to select your USB. Then click enter!</p>
+                        </article>
+                    </li>
+                </ol>
+            </section>
+
+            <!-- ========== FAQ ========== -->
+            <section class="gm-section gm-section-narrow" id="faq">
+                <h2 class="gm-heading" data-reveal="zoom">FAQ</h2>
+                <details class="gm-panel gm-faq" data-reveal="up">
+                    <summary>What should I do after I learn GlitterMOS?</summary>
+                    <p>Since you know the basics, go for something high like Arch Linux. It's a nice challenge! And it's pretty easy to learn too!</p>
+                </details>
+                <details class="gm-panel gm-faq" data-reveal="up">
+                    <summary>What does ER stand for?</summary>
+                    <p>It stands for: Extra Read</p>
+                </details>
+                <details class="gm-panel gm-faq" data-reveal="up">
+                    <summary>What needs to be changed in my BIOS?</summary>
+                    <p>Secure Boot: Off, CSM: On, and if it lists it, turn Legacy USB Support On.</p>
+                </details>
+                <details class="gm-panel gm-faq" data-reveal="up">
+                    <summary>Can I have a duck?</summary>
+                    <p>NO! THEIR MINE!</p>
+                </details>
+            </section>
+
+            <!-- ========== CALL TO ACTION ========== -->
+            <section class="gm-section gm-section-narrow">
+                <div class="gm-panel gm-cta" data-reveal="pop">
+                    <h2>Ready to become a nerd?</h2>
+                    <p>Download the IMG and become the nerdiest nerd.</p>
+                    <div class="gm-actions">
+                        <a class="gm-button gm-button-solid" href="../Resources/floppy.img">Download the IMG!</a>
+                        <a class="gm-button" href="#top">Back to top</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="gm-footer">GlitterMOS ✦ Cactus Games</footer>
+
+        <script src="../JS/GlitterMOS.js"></script>
     </body>
 </html>
